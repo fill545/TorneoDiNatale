@@ -227,6 +227,82 @@ clip-path:inset(0 100% 0 0);will-change:clip-path;
 .stand-head,.stand-row{grid-template-columns:28px minmax(0,1fr) 34px 58px 48px}
 .nav-btn{font-size:9.5px}
 }
+.desk-head,.desk-foot{display:none}
+@media (min-width:1024px){
+body{background-color:#e8efe7;background-image:radial-gradient(circle,rgba(18,53,36,.055) 1px,transparent 1.4px);background-size:26px 26px}
+.desk-head{display:block;position:fixed;top:0;left:0;right:0;z-index:40;height:72px;background:rgba(248,250,247,.78);border-bottom:1px solid rgba(18,53,36,.09);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+.desk-head-inner{max-width:1180px;height:72px;margin:0 auto;padding:0 28px;display:flex;align-items:center}
+.desk-brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:850;letter-spacing:-.015em;color:var(--ink)}
+.desk-brand svg{width:24px;height:auto;display:block}
+.desk-brand .year{color:var(--gold)}
+.bottom-nav{top:11px;bottom:auto;left:auto;right:max(28px,calc((100vw - 1180px)/2 + 28px));width:600px;max-width:none;margin:0;padding:5px;box-shadow:0 14px 36px rgba(18,53,36,.16)}
+.nav-btn{padding:12px 2px;font-size:13px}
+.nav-layer{flex-direction:row;justify-content:center;gap:7px}
+.nav-layer.active-layer{padding:12px 2px}
+.nav-btn svg{width:19px;height:19px}
+.app{max-width:1180px;padding:112px 28px 48px}
+#view-home.active{min-height:calc(100svh - 160px)}
+.hero{border-radius:42px;padding:54px 60px;display:flex;align-items:center;min-height:min(648px,calc(100svh - 196px))}
+.hero::before{width:580px;height:580px;right:-240px;top:-320px}
+.hero::after{width:440px;height:440px;left:-220px;bottom:-280px}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);grid-template-areas:"top top" "title label" "title count" "rule count";column-gap:72px;align-items:center}
+.hero-top{grid-area:top;margin-bottom:26px}
+.eyebrow{font-size:12.5px;padding:9px 15px}
+.tree{width:76px;height:auto}
+h1{grid-area:title;margin:0;font-size:clamp(84px,7.4vw,118px);line-height:.95}
+.hero-rule{grid-area:rule;width:74px;height:8px;margin:30px 0 0;align-self:start}
+.count-label{grid-area:label;margin:0 2px 15px;font-size:12.5px;align-self:end}
+.countdown{grid-area:count;grid-template-columns:repeat(2,1fr);gap:14px}
+.count-tile{border-radius:28px;padding:27px 8px 23px}
+.count-num{font-size:58px}
+.count-unit{margin-top:10px;font-size:11px}
+@keyframes fall{to{transform:translateY(900px) translateX(22px)}}
+.page-head{margin:4px 2px 28px}
+.page-head h2{font-size:47px;letter-spacing:-.035em}
+#matchList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.match-card{margin:0;padding:22px 24px 27px;border-radius:30px}
+.match-top{padding-bottom:17px;margin-bottom:22px}
+.match-meta{font-size:12.5px}
+.badge{font-size:11px;padding:7px 12px}
+.teams{grid-template-columns:1fr 60px 1fr}
+.crest{width:74px;height:74px;border-radius:24px;font-size:27px}
+.team-name{font-size:17px}
+.vs{width:50px;height:50px;font-size:13px}
+.score{font-size:34px}
+.note{margin-top:28px;font-size:14px}
+.standings{max-width:884px;margin:0 auto;padding:12px;border-radius:34px}
+.stand-head,.stand-row{grid-template-columns:46px minmax(0,1fr) 66px 112px 92px}
+.stand-head{padding:15px 14px 12px;font-size:12px}
+.stand-row{padding:16px 14px;border-radius:24px}
+.pos{width:27px;height:27px;font-size:13px}
+.stand-team{gap:13px}
+.mini-crest{width:45px;height:45px;border-radius:15px;font-size:18px}
+.stand-team b{font-size:17px}
+.pts{font-size:27px}
+.wdl,.goals{font-size:15.5px}
+#teamList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.team-card{margin:0;padding:22px 24px;border-radius:30px}
+.team-head{cursor:default;min-height:70px}
+.team-head .crest{width:70px;height:70px}
+.team-head-text b{font-size:23px}
+#teamList .chevron,#ruleList .chevron{display:none}
+#teamList .expand,#ruleList .expand{grid-template-rows:1fr}
+.roster{padding-top:18px}
+.player{padding:12.5px 2px;min-height:50px}
+.player b{font-size:16px}
+#ruleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rule-card{margin:0;border-radius:30px}
+.rule-head{padding:23px 24px 4px;cursor:default}
+.rule-icon{width:57px;height:57px;border-radius:19px}
+.rule-icon svg{width:27px;height:27px}
+.rule-head-text b{font-size:19px}
+.rule-head-text span{font-size:13.5px;margin-top:4px}
+.rule-body{padding:10px 24px 25px;font-size:15.5px;line-height:1.62}
+.match-card,.team-card,.rule-card,.standings{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.match-card:hover,.team-card:hover,.rule-card:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(18,53,36,.11)}
+.desk-foot{display:flex;justify-content:space-between;gap:24px;max-width:1180px;margin:4px auto 42px;padding:24px 28px 0;border-top:1px solid rgba(18,53,36,.12);color:var(--muted);font-size:13px;font-weight:650}
+.desk-foot b{color:var(--ink);font-weight:850}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .reveal{opacity:1;transform:none}
@@ -234,6 +310,22 @@ clip-path:inset(0 100% 0 0);will-change:clip-path;
 </style>
 </head>
 <body>
+<header class="desk-head">
+<div class="desk-head-inner">
+<div class="desk-brand">
+<svg viewBox="0 0 92 118" fill="none" aria-hidden="true">
+<path d="M46 4 L66 38 H26 Z" fill="#2e9e5b"/>
+<path d="M46 26 L74 68 H18 Z" fill="#1e7a46"/>
+<path d="M46 50 L82 96 H10 Z" fill="#17633a"/>
+<rect x="40" y="96" width="12" height="16" rx="3" fill="#8a5a2b"/>
+<circle cx="46" cy="8" r="5" fill="#ffcf4d"/>
+<circle cx="38" cy="52" r="4" fill="#d93a2b"/>
+<circle cx="56" cy="70" r="4" fill="#ffcf4d"/>
+</svg>
+<span>Torneo di Natale <span class="year">2026</span></span>
+</div>
+</div>
+</header>
 <main class="app">
 
 <section class="view active" id="view-home">
@@ -298,6 +390,10 @@ clip-path:inset(0 100% 0 0);will-change:clip-path;
 </section>
 
 </main>
+<footer class="desk-foot">
+<span><b>Torneo di Natale</b> · Edizione 2026</span>
+<span>Campetto dei Frati · Ascoli Piceno · 24 dicembre, ore 10:00</span>
+</footer>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Navigazione principale">
 <div class="nav-track" id="navTrack">
