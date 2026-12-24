@@ -20,7 +20,6 @@
 --pine-obsidian:#040b07;
 --pine-deep:#06120c;
 --emerald:#146c3d;
---emerald-ink:#0c5830;
 --emerald-soft:#e3f1e9;
 --gold:#f2cc6e;
 --gold-ink:#855600;
@@ -38,6 +37,19 @@
 --shadow-card:0 1px 2px rgba(6,20,12,.028),0 18px 40px -26px rgba(6,20,12,.10);
 --shadow-card-hover:0 3px 8px rgba(6,20,12,.045),0 26px 52px -24px rgba(6,20,12,.15);
 --shadow-theatre:0 1px 0 rgba(255,255,255,.11) inset,0 38px 80px -36px rgba(3,12,8,.52);
+--glass-light-bg:rgba(255,255,255,.78);
+--glass-light-rim:rgba(255,255,255,.94);
+--glass-light-shadow:0 1px 0 rgba(255,255,255,.96) inset,0 -1px 0 rgba(10,26,18,.05) inset,0 14px 36px -14px rgba(6,20,12,.18),0 2px 6px rgba(6,20,12,.045);
+--glass-light-shadow-sm:0 1px 0 rgba(255,255,255,.92) inset,0 -1px 0 rgba(10,26,18,.042) inset,0 10px 26px -14px rgba(6,20,12,.13),0 1px 4px rgba(6,20,12,.038);
+--glass-dark-bg:rgba(12,28,20,.56);
+--glass-dark-rim:rgba(255,255,255,.18);
+--glass-dark-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 -1px 0 rgba(0,0,0,.24) inset,0 20px 44px -16px rgba(0,0,0,.56);
+--droplet-light-bg:linear-gradient(180deg,#16472f 0%,#0a2316 100%);
+--droplet-light-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 -1px 0 rgba(0,0,0,.22) inset,0 6px 16px -5px rgba(6,26,16,.48);
+--droplet-light-shadow-press:0 1px 0 rgba(255,255,255,.32) inset,0 -1px 0 rgba(0,0,0,.22) inset,0 12px 26px -6px rgba(6,26,16,.56);
+--droplet-dark-bg:linear-gradient(180deg,#ffffff 0%,#e8eeea 100%);
+--droplet-dark-shadow:0 1px 0 rgba(255,255,255,.98) inset,0 -1px 0 rgba(10,26,18,.08) inset,0 6px 18px -6px rgba(0,0,0,.50);
+--droplet-dark-shadow-press:0 1px 0 rgba(255,255,255,1) inset,0 -1px 0 rgba(10,26,18,.08) inset,0 12px 28px -6px rgba(0,0,0,.60);
 }
 
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -118,21 +130,15 @@ transition:opacity .3s var(--ease-soft),transform .42s var(--ease);
 
 .liquid-tabs{
 --tab-count:5;
---lift:0;
 position:relative;
 border-radius:var(--r-pill);
 padding:4.5px;
 overflow:visible;
-background:linear-gradient(180deg,rgba(255,255,255,.74) 0%,rgba(246,248,246,.60) 100%);
-border:1px solid rgba(255,255,255,.90);
-box-shadow:
-0 1px 0 rgba(255,255,255,.98) inset,
-0 -1px 0 rgba(10,26,18,.06) inset,
-0 0 0 .5px rgba(10,26,18,.06),
-0 14px 36px -14px rgba(6,20,12,.18),
-0 3px 10px -2px rgba(6,20,12,.06);
-backdrop-filter:blur(28px) saturate(195%);
--webkit-backdrop-filter:blur(28px) saturate(195%);
+background:var(--glass-light-bg);
+border:1px solid var(--glass-light-rim);
+box-shadow:var(--glass-light-shadow);
+backdrop-filter:blur(26px) saturate(190%);
+-webkit-backdrop-filter:blur(26px) saturate(190%);
 touch-action:none;
 user-select:none;
 -webkit-user-select:none;
@@ -150,25 +156,24 @@ z-index:0;
 content:"";
 position:absolute;
 inset:0;
-background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.82),transparent 65%);
+background:radial-gradient(175px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.80),transparent 66%);
 opacity:0;
-transition:opacity .32s var(--ease);
+transition:opacity .34s var(--ease);
 }
-.liquid-tabs:hover .tabs-sheen::before,.liquid-tabs.pressed .tabs-sheen::before{opacity:.95}
+.liquid-tabs:hover .tabs-sheen::before,.liquid-tabs.pressed .tabs-sheen::before{opacity:.92}
 .liquid-tabs::after{
 content:"";
 position:absolute;
-left:22px;
-right:22px;
+left:20px;
+right:20px;
 top:0;
 height:1px;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.96),transparent);
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.94),transparent);
 pointer-events:none;
-z-index:5;
-opacity:.88;
+z-index:4;
+opacity:.86;
 transition:opacity .4s var(--ease);
 }
-
 .tabs-track{
 position:relative;
 z-index:1;
@@ -178,7 +183,6 @@ width:100%;
 height:100%;
 overflow:visible;
 }
-
 .tabs-droplet{
 position:absolute;
 top:0;
@@ -186,99 +190,53 @@ left:0;
 height:100%;
 width:calc(100% / var(--tab-count));
 border-radius:var(--r-pill);
+background:var(--droplet-light-bg);
+box-shadow:var(--droplet-light-shadow);
 transform-origin:center center;
 will-change:transform;
 pointer-events:none;
-z-index:1;
-}
-.droplet-rest{
-position:absolute;
-inset:0;
-border-radius:inherit;
-background:linear-gradient(180deg,rgba(12,34,23,.095) 0%,rgba(12,34,23,.068) 100%);
-box-shadow:
-0 1px 0 rgba(255,255,255,.82) inset,
-0 -1px 0 rgba(12,34,23,.055) inset,
-0 2px 8px -4px rgba(10,28,18,.14);
-will-change:opacity;
-}
-.droplet-lens{
-position:absolute;
-inset:0;
-border-radius:inherit;
-opacity:0;
-background:
-radial-gradient(120% 90% at 32% 10%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.26) 44%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.32) 100%);
-backdrop-filter:blur(7px) saturate(180%) brightness(1.06);
--webkit-backdrop-filter:blur(7px) saturate(180%) brightness(1.06);
-box-shadow:
-0 1.5px 1px rgba(255,255,255,.98) inset,
-0 -1.5px 2px rgba(255,255,255,.58) inset,
--2.5px 0 7px rgba(82,206,255,.24) inset,
-2.5px 0 7px rgba(255,198,108,.22) inset,
-0 0 0 .75px rgba(255,255,255,.88),
-0 10px 24px -8px rgba(8,24,16,.24),
-0 3px 8px -2px rgba(8,24,16,.10);
-will-change:opacity;
-}
-.droplet-lens::before{
-content:"";
-position:absolute;
-left:14%;
-right:14%;
-top:2px;
-height:36%;
-border-radius:999px;
-background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,0));
-pointer-events:none;
-}
-.droplet-glint{
-position:absolute;
-inset:0;
-border-radius:inherit;
 overflow:hidden;
-pointer-events:none;
+z-index:1;
+transition:background .42s var(--ease),box-shadow .34s var(--ease);
 }
-.droplet-glint::after{
+.tabs-droplet::before{
 content:"";
 position:absolute;
-top:-20%;
-bottom:-20%;
-width:52%;
-left:24%;
-background:radial-gradient(ellipse at center,rgba(255,255,255,.65),transparent 70%);
-transform:translate3d(var(--gx,0px),0,0);
-opacity:var(--go,0);
+inset:0;
+border-radius:inherit;
+background:radial-gradient(90% 110% at var(--gx,50%) 8%,rgba(255,255,255,.28),transparent 62%);
+opacity:var(--go,.55);
+pointer-events:none;
+transition:opacity .32s var(--ease);
 }
-
-.tabs-lens-clip{
+.liquid-tabs.pressed .tabs-droplet{
+box-shadow:var(--droplet-light-shadow-press);
+}
+.tabs-active-mask{
 position:absolute;
 inset:0;
 z-index:3;
-pointer-events:none;
-clip-path:inset(0 80% 0 0 round 999px);
-will-change:clip-path;
-}
-.tabs-lens-inner{
 display:grid;
 grid-template-columns:repeat(var(--tab-count),1fr);
 width:100%;
 height:100%;
-color:var(--emerald-ink);
-will-change:transform;
+pointer-events:none;
+color:#ffffff;
+clip-path:inset(0 80% 0 0 round 999px);
+will-change:clip-path;
+transition:color .38s var(--ease);
 }
-
 .tab-btn{
 position:relative;
 z-index:2;
 border-radius:var(--r-pill);
-color:rgba(18,32,24,.64);
+color:#45534a;
 line-height:1.15;
 min-width:0;
 display:flex;
 align-items:center;
 justify-content:center;
-will-change:opacity;
+transition:color .38s var(--ease);
 }
 .tab-clone{
 display:flex;
@@ -287,49 +245,33 @@ justify-content:center;
 min-width:0;
 line-height:1.15;
 white-space:nowrap;
-font-weight:660;
 }
-.tab-btn svg,.tab-clone svg{flex:none;display:block}
-.tab-clone svg{filter:drop-shadow(0 .5px .5px rgba(255,255,255,.55))}
+.tab-btn svg,.tab-clone svg{flex:none;display:block;transition:transform .38s var(--ease)}
+.tab-btn.active svg,.tab-btn.preview svg,.tab-clone.is-on svg{transform:translateY(-.5px) scale(1.06)}
 
 body[data-tone="dark"] .nav-wrap,
 body[data-tone="dark"] .brand-chip{
-background:linear-gradient(180deg,rgba(26,48,36,.58) 0%,rgba(11,25,18,.46) 100%);
-border-color:rgba(255,255,255,.20);
-box-shadow:
-0 1px 0 rgba(255,255,255,.28) inset,
-0 -1px 0 rgba(0,0,0,.32) inset,
-0 0 0 .5px rgba(255,255,255,.08),
-0 20px 46px -18px rgba(0,0,0,.64);
-color:#f5f8f6;
+background:var(--glass-dark-bg);
+border-color:var(--glass-dark-rim);
+box-shadow:var(--glass-dark-shadow);
+color:#f2f6f3;
 }
-body[data-tone="dark"] .nav-wrap::after{opacity:.44}
+body[data-tone="dark"] .nav-wrap::after{opacity:.42}
 body[data-tone="dark"] .nav-wrap .tabs-sheen::before{
-background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.24),transparent 65%);
+background:radial-gradient(175px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 66%);
 }
-body[data-tone="dark"] .nav-wrap .tab-btn{color:rgba(232,242,236,.68)}
-body[data-tone="dark"] .nav-wrap .tabs-lens-inner{color:#ffffff}
-body[data-tone="dark"] .nav-wrap .tab-clone svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.32))}
-body[data-tone="dark"] .nav-wrap .droplet-rest{
-background:linear-gradient(180deg,rgba(255,255,255,.19) 0%,rgba(255,255,255,.11) 100%);
-box-shadow:
-0 1px 0 rgba(255,255,255,.36) inset,
-0 -1px 0 rgba(0,0,0,.22) inset,
-0 3px 10px -4px rgba(0,0,0,.42);
+body[data-tone="dark"] .nav-wrap .tab-btn{color:rgba(228,239,232,.78)}
+body[data-tone="dark"] .nav-wrap .tabs-droplet{
+background:var(--droplet-dark-bg);
+box-shadow:var(--droplet-dark-shadow);
 }
-body[data-tone="dark"] .nav-wrap .droplet-lens{
-background:
-radial-gradient(120% 90% at 32% 10%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 48%,rgba(255,255,255,.05) 75%,rgba(255,255,255,.18) 100%);
-backdrop-filter:blur(7px) saturate(190%) brightness(1.16);
--webkit-backdrop-filter:blur(7px) saturate(190%) brightness(1.16);
-box-shadow:
-0 1.5px 1px rgba(255,255,255,.78) inset,
-0 -1px 2px rgba(255,255,255,.28) inset,
--2.5px 0 8px rgba(105,220,255,.28) inset,
-2.5px 0 8px rgba(255,212,118,.26) inset,
-0 0 0 .75px rgba(255,255,255,.48),
-0 12px 28px -8px rgba(0,0,0,.58);
+body[data-tone="dark"] .nav-wrap.pressed .tabs-droplet{
+box-shadow:var(--droplet-dark-shadow-press);
 }
+body[data-tone="dark"] .nav-wrap .tabs-droplet::before{
+background:radial-gradient(90% 110% at var(--gx,50%) 8%,rgba(255,255,255,.78),transparent 62%);
+}
+body[data-tone="dark"] .nav-wrap .tabs-active-mask{color:#092014}
 
 .nav-wrap{
 position:fixed;
@@ -358,11 +300,7 @@ margin:0 0 28px;
 max-width:504px;
 height:44px;
 padding:4px;
-box-shadow:
-0 1px 0 rgba(255,255,255,.94) inset,
-0 -1px 0 rgba(10,26,18,.045) inset,
-0 0 0 .5px rgba(10,26,18,.06),
-0 8px 22px -12px rgba(6,20,12,.14);
+box-shadow:var(--glass-light-shadow-sm);
 }
 .sub-tabs.seg-3{max-width:360px}
 .sub-tabs .tab-btn,.sub-tabs .tab-clone{
@@ -1135,15 +1073,11 @@ gap:10px;
 height:var(--nav-h-desk);
 padding:0 18px;
 border-radius:var(--r-pill);
-background:linear-gradient(180deg,rgba(255,255,255,.74) 0%,rgba(246,248,246,.60) 100%);
-border:1px solid rgba(255,255,255,.90);
-box-shadow:
-0 1px 0 rgba(255,255,255,.98) inset,
-0 -1px 0 rgba(10,26,18,.06) inset,
-0 0 0 .5px rgba(10,26,18,.06),
-0 14px 36px -14px rgba(6,20,12,.18);
-backdrop-filter:blur(28px) saturate(195%);
--webkit-backdrop-filter:blur(28px) saturate(195%);
+background:var(--glass-light-bg);
+border:1px solid var(--glass-light-rim);
+box-shadow:var(--glass-light-shadow);
+backdrop-filter:blur(26px) saturate(190%);
+-webkit-backdrop-filter:blur(26px) saturate(190%);
 color:var(--ink);
 transition:background .42s var(--ease),border-color .42s var(--ease),box-shadow .42s var(--ease),color .38s var(--ease),transform .26s var(--ease);
 }
@@ -1225,7 +1159,7 @@ text-align:left;
 }
 
 @media (prefers-reduced-transparency:reduce){
-.liquid-tabs,.brand-chip,.toast,.droplet-lens{backdrop-filter:none;-webkit-backdrop-filter:none}
+.liquid-tabs,.brand-chip,.toast{backdrop-filter:none;-webkit-backdrop-filter:none}
 .liquid-tabs,.brand-chip{background:#ffffff;border-color:rgba(10,26,18,.16)}
 body[data-tone="dark"] .nav-wrap,body[data-tone="dark"] .brand-chip{background:#0b2317;border-color:rgba(255,255,255,.24)}
 }
@@ -1265,11 +1199,7 @@ body[data-tone="dark"] .nav-wrap,body[data-tone="dark"] .brand-chip{background:#
 <nav class="liquid-tabs nav-wrap" id="navWrap" aria-label="Navigazione principale">
 <div class="tabs-sheen" aria-hidden="true"></div>
 <div class="tabs-track" id="navTrack" role="tablist" aria-label="Sezioni del torneo">
-<div class="tabs-droplet" id="navDroplet" aria-hidden="true">
-<span class="droplet-rest"></span>
-<span class="droplet-lens"></span>
-<span class="droplet-glint"></span>
-</div>
+<div class="tabs-droplet" id="navDroplet" aria-hidden="true"></div>
 <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="view-home" data-view="home" id="tab-home">
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.2 3.35a1.25 1.25 0 0 1 1.6 0l7.4 6.2c.5.42.8 1.04.8 1.7v7.3A2.45 2.45 0 0 1 18.55 21H14.1v-4.8a2.1 2.1 0 0 0-4.2 0V21H5.45A2.45 2.45 0 0 1 3 18.55v-7.3c0-.66.3-1.28.8-1.7l7.4-6.2Z"/></svg>
 <span>Home</span>
@@ -1763,36 +1693,30 @@ if(now>endOfDay)target=new Date(now.getFullYear()+1,11,24,10,0,0);
 return target;
 }
 
-function createLiquidLensTabs({wrap,track,droplet,buttons,getIndex,onSelect}){
+function createLiquidTabs({wrap,track,droplet,buttons,getIndex,onSelect}){
 const count=buttons.length;
 wrap.style.setProperty("--tab-count",String(count));
-const restEl=droplet.querySelector(".droplet-rest");
-const lensEl=droplet.querySelector(".droplet-lens");
-const glintEl=droplet.querySelector(".droplet-glint");
 
-const lensClip=document.createElement("div");
-lensClip.className="tabs-lens-clip";
-lensClip.setAttribute("aria-hidden","true");
-const lensInner=document.createElement("div");
-lensInner.className="tabs-lens-inner";
-buttons.forEach(btn=>{
+const mask=document.createElement("div");
+mask.className="tabs-active-mask";
+mask.setAttribute("aria-hidden","true");
+const clones=buttons.map(btn=>{
 const c=document.createElement("span");
 c.className="tab-clone";
 c.innerHTML=btn.innerHTML;
-lensInner.appendChild(c);
+mask.appendChild(c);
+return c;
 });
-lensClip.appendChild(lensInner);
-track.appendChild(lensClip);
+track.appendChild(mask);
 
 const metrics={tw:0,th:0,tabW:0};
 const state={
-x:0,vx:0,targetX:0,
-lift:0,liftV:0,targetLift:0,
-stretch:0,
+l:0,vl:0,targetL:0,
+r:0,vr:0,targetR:0,
+press:0,pressV:0,targetPress:0,
 isDragging:false,
 raf:null,
-lastT:0,
-settleTimer:null
+lastT:0
 };
 
 function measure(){
@@ -1805,74 +1729,97 @@ return true;
 function paint(){
 const tw=metrics.tabW,th=metrics.th;
 if(!tw||!th)return;
-const lift=Math.max(0,Math.min(1.25,state.lift));
-const liftScaleX=1+lift*0.09;
-const liftScaleY=1+lift*0.14;
-const sx=liftScaleX+state.stretch;
-const sy=Math.max(0.92,liftScaleY-state.stretch*0.32);
-
-droplet.style.transform=`translate3d(${state.x}px,0,0) scale(${sx},${sy})`;
-
-const lensMix=Math.max(0,Math.min(1,lift*1.12));
-restEl.style.opacity=String(Math.max(0.10,1-lensMix*0.92));
-lensEl.style.opacity=String(lensMix);
-const glintShift=Math.max(-24,Math.min(24,state.vx*-0.032));
-glintEl.style.setProperty("--gx",`${glintShift}px`);
-glintEl.style.setProperty("--go",String(lensMix*0.72));
-
-const cx=state.x+tw*0.5;
+const rawW=Math.max(tw*0.74,state.r-state.l);
+const cx=(state.l+state.r)*0.5;
 const cy=th*0.5;
-const vw=tw*sx;
-const vh=th*sy;
-const l=cx-vw*0.5;
-const r=metrics.tw-(cx+vw*0.5);
-const t=cy-vh*0.5;
-const b=th-(cy+vh*0.5);
+
+const volRatio=tw/rawW;
+const waterY=Math.max(0.89,Math.min(1.07,Math.pow(volRatio,0.28)));
+const pressX=1+state.press*0.048;
+const pressY=1+state.press*0.072;
+
+const vw=rawW*pressX;
+const vh=th*waterY*pressY;
+const sx=vw/tw;
+const sy=vh/th;
+
+const tx=cx-tw*0.5;
+droplet.style.transform=`translate3d(${tx}px,0,0) scale(${sx},${sy})`;
+
+const avgV=(state.vl+state.vr)*0.5;
+const gx=Math.max(18,Math.min(82,50-avgV*0.032));
+const speedNorm=Math.min(Math.abs(avgV)/750,1);
+droplet.style.setProperty("--gx",`${gx}%`);
+droplet.style.setProperty("--go",String(0.45+speedNorm*0.48+state.press*0.22));
+
+const cl=cx-vw*0.5;
+const cr=metrics.tw-(cx+vw*0.5);
+const ct=cy-vh*0.5;
+const cb=th-(cy+vh*0.5);
 const rad=Math.min(vw,vh)*0.5;
-lensClip.style.clipPath=`inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
-
-const mag=1+Math.min(lift,1.1)*0.15;
-lensInner.style.transformOrigin=`${cx}px ${cy}px`;
-lensInner.style.transform=`scale(${mag})`;
-
-for(let i=0;i<count;i++){
-const btnCx=(i+0.5)*tw;
-const dist=Math.abs(cx-btnCx);
-const cover=Math.max(0,1-dist/(vw*0.48));
-buttons[i].style.opacity=String(1-cover*0.92);
-}
+mask.style.clipPath=`inset(${ct}px ${cr}px ${cb}px ${cl}px round ${rad}px)`;
 }
 
 function step(now){
-const dt=Math.min((now-state.lastT)/1000,0.025);
+const dt=Math.min((now-state.lastT)/1000,0.022);
 state.lastT=now;
 
-const kPos=state.isDragging?520:260;
-const cPos=state.isDragging?40:25;
-const dispX=state.x-state.targetX;
-state.vx+=(-kPos*dispX-cPos*state.vx)*dt;
-state.x+=state.vx*dt;
+const sub=2;
+const h=dt/sub;
+for(let s=0;s<sub;s++){
+const movingRight=state.targetL>=state.l;
+let kL,cL,kR,cR;
+if(state.isDragging){
+const dragDir=(state.targetL+state.targetR)*0.5-(state.l+state.r)*0.5;
+if(dragDir>=0){
+kR=540;cR=34;
+kL=285;cL=25;
+}else{
+kL=540;cL=34;
+kR=285;cR=25;
+}
+}else if(movingRight){
+kR=285;cR=22.5;
+kL=132;cL=17.2;
+}else{
+kL=285;cL=22.5;
+kR=132;cR=17.2;
+}
 
-const kLift=state.targetLift>state.lift?260:170;
-const cLift=state.targetLift>state.lift?22:18;
-const dispL=state.lift-state.targetLift;
-state.liftV+=(-kLift*dispL-cLift*state.liftV)*dt;
-state.lift+=state.liftV*dt;
+const dL=state.l-state.targetL;
+const dR=state.r-state.targetR;
+state.vl+=(-kL*dL-cL*state.vl)*h;
+state.vr+=(-kR*dR-cR*state.vr)*h;
+state.l+=state.vl*h;
+state.r+=state.vr*h;
 
-const speed=Math.abs(state.vx);
-const rawStretch=speed>100?Math.min((speed-100)/2300,0.12):0;
-state.stretch+=(rawStretch-state.stretch)*(1-Math.exp(-16*dt));
+const maxSpan=metrics.tabW*1.52;
+const span=state.r-state.l;
+if(span>maxSpan){
+const excess=(span-maxSpan)*0.52;
+if(movingRight)state.l+=excess;
+else state.r-=excess;
+}else if(span<metrics.tabW*0.80){
+const mid=(state.l+state.r)*0.5;
+state.l=mid-metrics.tabW*0.40;
+state.r=mid+metrics.tabW*0.40;
+}
+
+const dP=state.press-state.targetPress;
+state.pressV+=(-240*dP-21*state.pressV)*h;
+state.press+=state.pressV*h;
+}
 
 paint();
 
-const posDone=Math.abs(dispX)<0.08&&Math.abs(state.vx)<0.6;
-const liftDone=Math.abs(dispL)<0.004&&Math.abs(state.liftV)<0.01;
-const strDone=state.stretch<0.002&&rawStretch===0;
+const lOk=Math.abs(state.l-state.targetL)<0.08&&Math.abs(state.vl)<0.6;
+const rOk=Math.abs(state.r-state.targetR)<0.08&&Math.abs(state.vr)<0.6;
+const pOk=Math.abs(state.press-state.targetPress)<0.002&&Math.abs(state.pressV)<0.01;
 
-if(posDone&&liftDone&&strDone){
-state.x=state.targetX;state.vx=0;
-state.lift=state.targetLift;state.liftV=0;
-state.stretch=0;
+if(lOk&&rOk&&pOk){
+state.l=state.targetL;state.r=state.targetR;
+state.vl=0;state.vr=0;
+state.press=state.targetPress;state.pressV=0;
 paint();
 state.raf=null;
 return;
@@ -1886,45 +1833,38 @@ state.lastT=performance.now();
 state.raf=requestAnimationFrame(step);
 }
 
-function pulseLift(duration=320){
-if(prefersReducedMotion.matches)return;
-clearTimeout(state.settleTimer);
-state.targetLift=1;
-wake();
-state.settleTimer=setTimeout(()=>{
-if(!state.isDragging){state.targetLift=0;wake()}
-},duration);
-}
-
 function setActiveButtons(index){
 buttons.forEach((b,i)=>{
 const on=i===index;
 b.classList.toggle("active",on);
+b.classList.remove("preview");
 b.setAttribute("aria-selected",String(on));
+clones[i].classList.toggle("is-on",on);
 });
 }
 
-function targetFor(index,instant=false,withLift=true){
+function targetFor(index,instant=false){
 if(!measure())return;
-const target=index*metrics.tabW;
-const changed=Math.abs(target-state.x)>2;
-state.targetX=target;
+const tl=index*metrics.tabW;
+const tr=tl+metrics.tabW;
+state.targetL=tl;
+state.targetR=tr;
+state.targetPress=0;
 state.isDragging=false;
 if(instant||prefersReducedMotion.matches){
-clearTimeout(state.settleTimer);
 if(state.raf){cancelAnimationFrame(state.raf);state.raf=null}
-state.x=target;state.vx=0;state.lift=0;state.liftV=0;state.targetLift=0;state.stretch=0;
+state.l=tl;state.r=tr;
+state.vl=0;state.vr=0;
+state.press=0;state.pressV=0;
 paint();
 return;
 }
-if(withLift&&changed)pulseLift(300);
-else{clearTimeout(state.settleTimer);state.targetLift=0}
 wake();
 }
 
 function rubberBand(val,min,max){
-if(val<min)return min-26*(1-1/(1+(min-val)/40));
-if(val>max)return max+26*(1-1/(1+(val-max)/40));
+if(val<min)return min-28*(1-1/(1+(min-val)/42));
+if(val>max)return max+28*(1-1/(1+(val-max)/42));
 return val;
 }
 
@@ -1948,13 +1888,12 @@ wrap.style.setProperty("--my",`${sheenY}px`);
 track.addEventListener("pointerdown",e=>{
 if(e.button!==0&&e.pointerType==="mouse")return;
 if(!measure())return;
-clearTimeout(state.settleTimer);
 sheenRect=wrap.getBoundingClientRect();
 queueSheen(e);
-drag={id:e.pointerId,startX:e.clientX,baseX:state.x,lastTargetX:state.x,moved:false};
+drag={id:e.pointerId,startX:e.clientX,baseL:state.l,moved:false};
 try{track.setPointerCapture(e.pointerId)}catch{}
 wrap.classList.add("pressed");
-if(!prefersReducedMotion.matches){state.targetLift=1;wake()}
+if(!prefersReducedMotion.matches){state.targetPress=1;wake()}
 });
 
 track.addEventListener("pointermove",e=>{
@@ -1963,12 +1902,13 @@ if(!drag||e.pointerId!==drag.id)return;
 const dx=e.clientX-drag.startX;
 if(!drag.moved&&Math.abs(dx)<6)return;
 drag.moved=true;state.isDragging=true;
-const maxX=metrics.tw-metrics.tabW;
-const rawX=rubberBand(drag.baseX+dx,0,Math.max(0,maxX));
-if(Math.abs(rawX-drag.lastTargetX)>=0.8){
-drag.lastTargetX=rawX;state.targetX=rawX;
+const maxL=metrics.tw-metrics.tabW;
+const rawL=rubberBand(drag.baseL+dx,0,Math.max(0,maxL));
+state.targetL=rawL;
+state.targetR=rawL+metrics.tabW;
+const near=Math.max(0,Math.min(count-1,Math.round(rawL/metrics.tabW)));
+buttons.forEach((b,i)=>{b.classList.toggle("preview",i===near);clones[i].classList.toggle("is-on",i===near)});
 wake();
-}
 });
 
 track.addEventListener("pointerleave",()=>{sheenRect=null});
@@ -1978,20 +1918,23 @@ if(!drag||e.pointerId!==drag.id)return;
 const moved=drag.moved;
 drag=null;sheenRect=null;
 wrap.classList.remove("pressed");
+buttons.forEach(b=>b.classList.remove("preview"));
 state.isDragging=false;
-state.vx=Math.max(-1050,Math.min(1050,state.vx));
+state.targetPress=0;
+state.vl=Math.max(-1050,Math.min(1050,state.vl));
+state.vr=Math.max(-1050,Math.min(1050,state.vr));
 suppressClickUntil=performance.now()+340;
 const rect=track.getBoundingClientRect();
 let target=indexAtX(e.clientX-rect.left);
 if(moved){
-const projected=state.x+state.vx*0.072;
+const avgV=(state.vl+state.vr)*0.5;
+const projected=state.l+avgV*0.072;
 target=Math.max(0,Math.min(count-1,Math.round(projected/metrics.tabW)));
 }
 const cur=getIndex();
 if(target===cur){
 setActiveButtons(target);
-state.targetLift=0;
-targetFor(target,false,false);
+targetFor(target,false);
 if(!moved)onSelect(target,true);
 }else{
 onSelect(target,false);
@@ -2003,9 +1946,10 @@ track.addEventListener("pointercancel",e=>{
 if(drag&&e.pointerId===drag.id){
 drag=null;sheenRect=null;
 wrap.classList.remove("pressed");
+buttons.forEach(b=>b.classList.remove("preview"));
 state.isDragging=false;
-state.targetLift=0;
-targetFor(getIndex(),false,false);
+state.targetPress=0;
+targetFor(getIndex(),false);
 }
 });
 
@@ -2030,8 +1974,8 @@ buttons[next].focus();
 });
 
 return{
-setActive(index,instant=false){setActiveButtons(index);targetFor(index,instant,true)},
-snapTo(index){setActiveButtons(index);targetFor(index,true,false)}
+setActive(index,instant=false){setActiveButtons(index);targetFor(index,instant)},
+snapTo(index){setActiveButtons(index);targetFor(index,true)}
 };
 }
 
@@ -2118,17 +2062,13 @@ prevSecPct=pct;
 }
 }
 
-function dropletMarkup(){
-return '<div class="tabs-droplet" aria-hidden="true"><span class="droplet-rest"></span><span class="droplet-lens"></span><span class="droplet-glint"></span></div>';
-}
-
 function initFilterTabs(){
 const track=$("#filterTrack");
 const labels=[{id:"all",label:"Tutte"},...TEAMS.map(t=>({id:t.id,label:t.name.charAt(0)+t.name.slice(1).toLowerCase()}))];
-track.innerHTML=dropletMarkup()+labels.map((it,i)=>
+track.innerHTML='<div class="tabs-droplet" aria-hidden="true"></div>'+labels.map((it,i)=>
 `<button class="tab-btn${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-filter="${it.id}"><span>${it.label}</span></button>`
 ).join("");
-filterTabs=createLiquidLensTabs({
+filterTabs=createLiquidTabs({
 wrap:$("#filterWrap"),
 track,
 droplet:track.querySelector(".tabs-droplet"),
@@ -2141,10 +2081,10 @@ onSelect:(index,same)=>{if(!same)applyMatchFilter(FILTER_ORDER[index],true)}
 function initStandSegTabs(){
 const track=$("#standSegTrack");
 const items=[{id:"girone",label:"Girone"},{id:"marcatori",label:"Marcatori"},{id:"premi",label:"Premi"}];
-track.innerHTML=dropletMarkup()+items.map((it,i)=>
+track.innerHTML='<div class="tabs-droplet" aria-hidden="true"></div>'+items.map((it,i)=>
 `<button class="tab-btn${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-seg="${it.id}"><span>${it.label}</span></button>`
 ).join("");
-standSegTabs=createLiquidLensTabs({
+standSegTabs=createLiquidTabs({
 wrap:$("#standSegWrap"),
 track,
 droplet:track.querySelector(".tabs-droplet"),
@@ -2758,7 +2698,7 @@ if(!prefersReducedMotion.matches)applyEmblemParallax(0,0);
 });
 }
 
-navTabs=createLiquidLensTabs({
+navTabs=createLiquidTabs({
 wrap:$("#navWrap"),
 track:$("#navTrack"),
 droplet:$("#navDroplet"),
