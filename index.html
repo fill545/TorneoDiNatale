@@ -929,6 +929,37 @@ white-space:nowrap;
 line-height:1;
 }
 .score-display .dash{color:var(--muted);font-weight:500;margin:0 2px}
+.match-scorers{
+position:relative;
+z-index:1;
+display:grid;
+grid-template-columns:1fr 68px 1fr;
+gap:4px;
+margin-top:16px;
+padding-top:13px;
+border-top:1px solid var(--border);
+}
+.scorers-side{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+text-align:center;
+min-width:0;
+}
+.scorers-side span{
+font-size:12.5px;
+font-weight:600;
+letter-spacing:-.006em;
+color:var(--ink-secondary);
+white-space:nowrap;
+}
+.scorers-side .none{color:var(--muted);opacity:.55}
+.match-card.final{
+background:linear-gradient(180deg,#fdf8ea 0%,#ffffff 100%);
+border-color:rgba(154,103,4,.3);
+}
+.match-card.final .teams-row,.match-card.final .match-scorers{max-width:660px;margin-left:auto;margin-right:auto}
 
 .page-note{
 margin:20px auto 0;
@@ -1451,6 +1482,7 @@ min-height:142px;
 }
 .glance-foot{width:100%;justify-content:space-between;margin-top:8px}
 .round-grid,.team-grid,.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.round-grid .match-card.final{grid-column:1/-1}
 .stand-head,.stand-row{
 grid-template-columns:42px minmax(0,1fr) 44px 40px 40px 40px 42px 42px 48px 54px;
 }
@@ -1879,7 +1911,7 @@ transition-duration:.01ms!important;
 <div class="match-stage" id="matchStage">
 <div class="match-list-wrap" id="matchList"></div>
 </div>
-<p class="page-note anim-block">I risultati verranno aggiornati direttamente sul sito alla fine del torneo.</p>
+<p class="page-note anim-block">Risultati e marcatori ufficiali dell’edizione 2026. La classifica tiene conto del solo girone unico.</p>
 </section>
 
 <section class="view" id="view-classifica" role="tabpanel" aria-labelledby="tab-classifica">
@@ -1962,13 +1994,15 @@ const TEAMS=[
 ];
 
 const MATCHES=[
-{id:1,round:1,home:"diamanti",away:"zenobi",time:"Ore 10:00"},
-{id:2,round:1,home:"conti",away:"celani",time:"A seguire"},
-{id:3,round:2,home:"diamanti",away:"conti",time:"A seguire"},
-{id:4,round:2,home:"zenobi",away:"celani",time:"A seguire"},
-{id:5,round:3,home:"diamanti",away:"celani",time:"A seguire"},
-{id:6,round:3,home:"zenobi",away:"conti",time:"A seguire"}
+{id:1,round:1,home:"diamanti",away:"zenobi",time:"Ore 10:00",scorers:{home:["Amadio","Palestini","Filiaggi","Diamanti"],away:["Micucci"]}},
+{id:2,round:1,home:"conti",away:"celani",time:"A seguire",scorers:{home:[],away:["Paolini","Mariotti"]}},
+{id:3,round:2,home:"diamanti",away:"conti",time:"A seguire",scorers:{home:[],away:["De Angelis","Nociaro"]}},
+{id:4,round:2,home:"zenobi",away:"celani",time:"A seguire",scorers:{home:["Micucci","Pierantozzi"],away:[]}},
+{id:5,round:3,home:"diamanti",away:"celani",time:"A seguire",scorers:{home:["Amadio"],away:[]}},
+{id:6,round:3,home:"zenobi",away:"conti",time:"A seguire",scorers:{home:[],away:["De Angelis"]}}
 ];
+
+const FINAL={id:7,final:true,label:"Finalissima",home:"conti",away:"diamanti",score:[1,2],scorers:{home:["De Angelis"],away:["Amadio ×2"]}};
 
 const RULES=[
 {
@@ -2020,7 +2054,7 @@ const GK_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
 const CHEV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const ARROW_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 
-const scores={};
+const scores={1:[4,1],2:[0,2],3:[0,2],4:[2,0],5:[1,0],6:[0,1]};
 const VIEW_ORDER=["home","partite","classifica","squadre","regole"];
 const FILTER_ORDER=["all",...TEAMS.map(t=>t.id)];
 const EASE_ENTER="cubic-bezier(0.22, 1, 0.36, 1)";
@@ -2411,14 +2445,14 @@ targetFor(index,true);
 }
 
 function renderHomeGlance(){
-const firstOpen=MATCHES.find(m=>!scores[m.id])||MATCHES[0];
+const firstOpen=MATCHES.find(m=>!scores[m.id])||FINAL;
 const h=teamById(firstOpen.home),a=teamById(firstOpen.away);
-const s=scores[firstOpen.id];
+const s=firstOpen.score||scores[firstOpen.id];
 const done=playedCount();
 const totalPlayers=TEAMS.reduce((acc,t)=>acc+t.players.length,0);
 const matchTitle=s?`${h.name} ${s[0]}–${s[1]} ${a.name}`:`${h.name} vs ${a.name}`;
-const matchKicker=done===MATCHES.length?"Ultima gara":(firstOpen.id===1?"Gara d’apertura":`Prossima · Partita ${firstOpen.id}`);
-const matchSub=s?"Risultato finale":`Partita ${firstOpen.id} · ${firstOpen.time}`;
+const matchKicker=firstOpen.final?"Finalissima":(firstOpen.id===1?"Gara d’apertura":`Prossima · Partita ${firstOpen.id}`);
+const matchSub=firstOpen.final?`${teamById(s[0]>s[1]?firstOpen.home:firstOpen.away).name} vince il Torneo di Natale 2026`:(s?"Risultato finale":`Partita ${firstOpen.id} · ${firstOpen.time}`);
 
 $("#homeGlance").innerHTML=`
 <button class="card-base glance-card anim-block" data-jump="partite" style="--gd:.54s">
@@ -2516,26 +2550,35 @@ renderMatches();
 animateBlocksIn(list.querySelectorAll(".anim-block"),dir,60,44,500);
 }
 
+function scorersHTML(m){
+if(!m.scorers)return "";
+const side=list=>`<div class="scorers-side">${list.length?list.map(n=>`<span>${n}</span>`).join(""):'<span class="none" aria-hidden="true">—</span>'}</div>`;
+return `<div class="match-scorers" aria-label="Marcatori">${side(m.scorers.home)}<div></div>${side(m.scorers.away)}</div>`;
+}
+
 function matchCardHTML(m){
 const home=teamById(m.home),away=teamById(m.away);
-const s=scores[m.id];
+const s=m.score||scores[m.id];
 const isOpening=m.id===1&&!s;
 const homeDim=s&&s[0]<s[1]?" dimmed":"";
 const awayDim=s&&s[1]<s[0]?" dimmed":"";
-const cardState=s?" done":(isOpening?" opening":"");
-const accentClass=s?"green":(isOpening?"gold":"");
+const cardState=m.final?" final done":(s?" done":(isOpening?" opening":""));
+const accentClass=m.final?"gold":(s?"green":(isOpening?"gold":""));
 const center=s
 ?`<div class="score-display">${s[0]}<span class="dash">–</span>${s[1]}</div>`
 :'<div class="vs-pill">VS</div>';
-const badge=s
+const badge=m.final
+?`<span class="status-chip opening">Vince ${teamById(s[0]>s[1]?m.home:m.away).name}</span>`
+:(s
 ?'<span class="status-chip done">Finale</span>'
-:(isOpening?'<span class="status-chip opening">Apertura</span>':'<span class="status-chip">Da giocare</span>');
+:(isOpening?'<span class="status-chip opening">Apertura</span>':'<span class="status-chip">Da giocare</span>'));
+const meta=m.final?`<b>${m.label}</b>`:`<b>Partita ${m.id}</b> · ${m.time}`;
 return `
 <article class="card-base match-card anim-block${cardState}">
 <span class="card-accent ${accentClass}" aria-hidden="true"></span>
 <span class="match-pitch-bg" aria-hidden="true"></span>
 <div class="match-top">
-<span class="match-meta"><b>Partita ${m.id}</b> · ${m.time}</span>
+<span class="match-meta">${meta}</span>
 ${badge}
 </div>
 <div class="teams-row">
@@ -2549,17 +2592,19 @@ ${opticalBadgeHTML(away.id,away.initial,"md")}
 <span class="team-name">${away.name}</span>
 </button>
 </div>
+${scorersHTML(m)}
 </article>`;
 }
 
 function renderMatches(){
-const filtered=activeFilter==="all"?MATCHES:MATCHES.filter(m=>m.home===activeFilter||m.away===activeFilter);
+const allMatches=[...MATCHES,FINAL];
+const filtered=activeFilter==="all"?allMatches:allMatches.filter(m=>m.home===activeFilter||m.away===activeFilter);
 $("#matchCountPill").textContent=`${filtered.length} ${filtered.length===1?"partita":"partite"}`;
 if(activeFilter==="all"){
 $("#matchList").innerHTML=[1,2,3].map(r=>{
 const group=filtered.filter(m=>m.round===r);
 return `<div class="round-group"><div class="round-label anim-block">${r}° Turno</div><div class="round-grid">${group.map(matchCardHTML).join("")}</div></div>`;
-}).join("");
+}).join("")+`<div class="round-group"><div class="round-label anim-block">Finalissima</div><div class="round-grid">${matchCardHTML(FINAL)}</div></div>`;
 }else{
 $("#matchList").innerHTML=`<div class="round-grid">${filtered.map(matchCardHTML).join("")}</div>`;
 }
@@ -2900,7 +2945,7 @@ let diff=target-now;
 const label=$("#countLabel");
 if(diff<=0){
 diff=0;
-label.textContent="È il giorno del Torneo di Natale";
+label.textContent=playedCount()===MATCHES.length?"Edizione 2026 conclusa":"È il giorno del Torneo di Natale";
 }else{
 label.textContent="Al fischio d’inizio mancano";
 }
